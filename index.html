@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinevix 3D — Download</title>
+    
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="kinevix-full.png">
+    
+    <style>
+        /* --- FONTS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Press+Start+2P&display=swap');
+
+        /* --- COLOR VARIABLES --- */
+        :root {
+            --ui-accent: #faa979;
+            --ui-accent-glow: rgba(250, 169, 121, 0.6);
+            --text-main: #ffffff;
+            --text-dim: #d1d1d1;
+            --bg-dark: #0a0a0f;
+            --card-bg: rgba(15, 15, 22, 0.85);
+            --card-border: rgba(250, 169, 121, 0.25);
+        }
+
+        /* --- RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- BACKGROUND LAYER --- */
+        .bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(rgba(10, 10, 15, 0.4), rgba(10, 10, 15, 0.85)),
+                        url('background.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #0a0a0f;
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.3) 1px, transparent 1px);
+            background-size: 4px 4px;
+            pointer-events: none;
+        }
+
+        /* --- HEADER / NAVIGATION --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 60px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 20px;
+            color: var(--ui-accent);
+            text-shadow: 0px 0px 18px var(--ui-accent-glow);
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .header-icon {
+            height: 42px;
+            width: auto;
+            filter: drop-shadow(0px 0px 12px var(--ui-accent-glow));
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--ui-accent);
+            text-shadow: 0px 0px 10px var(--ui-accent);
+        }
+
+        /* --- DOWNLOAD PAGE LAYOUT --- */
+        .download-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: calc(100vh - 140px);
+            padding: 0 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- DOWNLOAD CARD --- */
+        .download-card {
+            width: 100%;
+            max-width: 720px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 48px 56px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(250, 169, 121, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            animation: fadeInUp 1s ease-out 0.2s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* subtle accent glow inside card */
+        .download-card::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(250, 169, 121, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Card icon */
+        .card-icon-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 96px;
+            height: 96px;
+            margin-bottom: 28px;
+            background: rgba(250, 169, 121, 0.1);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            animation: floatIcon 4s ease-in-out infinite;
+        }
+
+        .card-icon-wrap img {
+            height: 64px;
+            width: auto;
+            filter: drop-shadow(0px 0px 18px var(--ui-accent-glow));
+        }
+
+        /* Title row */
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .card-title {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -1.5px;
+            text-transform: uppercase;
+            text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .card-title span {
+            color: var(--ui-accent);
+            text-shadow: 0px 0px 25px var(--ui-accent-glow);
+        }
+
+        /* Version badge */
+        .version-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background: rgba(250, 169, 121, 0.12);
+            border: 1px solid var(--card-border);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--ui-accent);
+            white-space: nowrap;
+            box-shadow: 0 0 18px rgba(250, 169, 121, 0.15);
+        }
+
+        .version-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ui-accent);
+            box-shadow: 0 0 10px var(--ui-accent);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Description */
+        .card-description {
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text-dim);
+            max-width: 560px;
+            margin-bottom: 36px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+
+        /* File meta row */
+        .file-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            padding: 20px 24px;
+            margin-bottom: 36px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #8a8a9a;
+        }
+
+        .meta-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .meta-value.accent {
+            color: var(--ui-accent);
+        }
+
+        /* Download button */
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 18px 45px;
+            background-color: var(--ui-accent);
+            color: #1a1a1a;
+            font-size: 17px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 22px var(--ui-accent-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-download:hover {
+            background-color: #ffc8a3;
+            color: #0a0a0f;
+            box-shadow: 0 0 38px var(--ui-accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-download svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-download:hover svg {
+            transform: translateY(3px);
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 28px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #8a8a9a;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--ui-accent);
+            text-shadow: 0px 0px 10px var(--ui-accent-glow);
+        }
+
+        .back-link svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.85); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            header { padding: 30px 40px; }
+            .header-icon { height: 34px; }
+            .download-card { padding: 38px 40px; }
+            .card-title { font-size: 34px; }
+        }
+
+        @media (max-width: 768px) {
+            body { overflow-y: auto; }
+            header { flex-direction: column; gap: 20px; padding: 20px; }
+            .download-page {
+                height: auto;
+                min-height: calc(100vh - 140px);
+                padding: 20px;
+                align-items: flex-start;
+            }
+            .download-card { padding: 32px 24px; border-radius: 14px; }
+            .card-title { font-size: 28px; }
+            .card-header { flex-direction: column; gap: 14px; }
+            .card-icon-wrap { width: 76px; height: 76px; }
+            .card-icon-wrap img { height: 52px; }
+            .file-meta { gap: 20px; padding: 16px 18px; }
+            .btn-download { padding: 16px 28px; font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background and Overlay -->
+    <div class="bg-layer"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Top Header -->
+    <header>
+        <a href="#" class="logo">
+            <img src="kinevix.png" alt="Kinevix Icon" class="header-icon">
+            Kinevix3D
+        </a>
+        <nav>
+            <a href="#">Discord</a>
+            <a href="#">YouTube</a>
+        </nav>
+    </header>
+
+    <!-- Download Page -->
+    <main class="download-page">
+        <div class="download-card">
+
+            <!-- Icon -->
+            <div class="card-icon-wrap">
+                <img src="kinevix.png" alt="Kinevix 3D Icon">
+            </div>
+
+            <!-- Title + Version -->
+            <div class="card-header">
+                <h1 class="card-title">
+                    Kinevix <span>3D</span>
+                </h1>
+                <div class="version-badge">
+                    <span class="dot"></span>
+                    v2.4.0
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="card-description">
+            Added:
+            - Better Animation
+            - Material Paint
+            - Quick Silver Renderer with Ray Tracing Feature
+            </p>
+
+            <!-- File Meta -->
+            <div class="file-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Size</span>
+                    <span class="meta-value">11.8 MB</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Platform</span>
+                    <span class="meta-value">Android</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Released</span>
+                    <span class="meta-value accent">03 Dec 2026</span>
+                </div>
+            </div>
+
+            <!-- Download Button -->
+            <a href="kinevix3d_pre1.apk" download class="btn-download">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12"/>
+                    <path d="M7 10l5 5 5-5"/>
+                    <path d="M5 21h14"/>
+                </svg>
+                Download Now
+            </a>
+
+            <!-- Back Link -->
+            <a href="https://kinevix.66ghz.com/" class="back-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 12H5"/>
+                    <path d="M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Home
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>
